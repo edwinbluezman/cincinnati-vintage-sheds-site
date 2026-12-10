@@ -1,0 +1,51 @@
+/* CincinnatiVintageSheds.com — Design Tokens
+   Single source of truth for color, type, spacing and radius.
+   Every component should reference these variables — never a
+   hardcoded hex, font-family, or px spacing value. */
+
+:root {
+  /* Light-section color (body pages, calculators) */
+  --color-ink: #222525;
+  --color-ivory: #F8F7F4;
+  --color-bronze: #B49A70;
+  --color-bronze-dark: #776442;
+  --color-line: #D8D0C3;
+  --color-panel: #FFFFFF;
+  --color-highlight: #EDE9E1;
+
+  /* Dark-section color (hero, fact strip, CTA bands, footer) */
+  --color-dark-bg: #1E1B18;
+  --color-dark-ink: #F2EDE8;
+  --color-gold: #C9A463;       /* toned down from bright gold */
+  --color-gold-line: #8A6731;
+
+  /* Typography */
+  --font-display: 'Merriweather', Georgia, serif;    /* H1 and major H2 only */
+  --font-body: 'Source Sans 3', Arial, sans-serif;   /* everything else */
+  --weight-display: 900;
+  --weight-bold: 700;
+  --weight-regular: 400;
+
+  /* Type scale (rem) */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2rem, 4vw, 3rem);
+  --text-3xl: clamp(2.5rem, 5vw, 4rem);
+
+  /* Spacing scale (rem) */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Layout */
+  --max-width: 1440px;
+  --container-width: 94%;
+
+  /* Shape */
+  --radius: 0; /* square corners, no exceptions */
+}

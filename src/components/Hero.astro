@@ -1,0 +1,134 @@
+---
+// src/components/Hero.astro
+// Homepage hero: dark band, headline, CTAs, 4-fact strip.
+// Mirrors Urban Sheds' fact-strip structure; credibility line
+// removed as redundant clutter; accent color toned down from a
+// bright gold to a muted antique gold.
+//
+// OPEN ITEM: hero photo is a placeholder pending an approved,
+// cleared CVS photograph (see .photo-placeholder below).
+const facts = [
+  { stat: "2–3 Days", label: "time onsite for most builds" },
+  { stat: "One Builder", label: "your one point of contact, quote to walkthrough" },
+  { stat: "Brand New", label: "built in your yard, never prebuilt inventory" },
+  { stat: "30 Years", label: "structural warranty, transferable once" },
+];
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Builder Direct · Stick-Built Onsite</p>
+      <h1>Free up house and <em>garage space.</em></h1>
+      <p class="subhead">
+        Beautifully crafted backyard buildings, custom-built on your property.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/sheds">Explore Shed Designs →</a>
+        <a class="btn btn-secondary" href="#pricing-calculator">Get Pricing →</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <!-- Approved CVS hero photograph required -->
+      <div class="photo-placeholder">Approved hero photograph required</div>
+    </div>
+  </div>
+  <div class="fact-strip container">
+    {facts.map(f => (
+      <div class="fact">
+        <p class="fact-stat">{f.stat}</p>
+        <p class="fact-label">{f.label}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--color-dark-bg);
+    color: var(--color-dark-ink);
+    padding: var(--space-xl) 0 0;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: center;
+    padding-bottom: var(--space-xl);
+  }
+  .eyebrow {
+    color: var(--color-gold);
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-sm);
+  }
+  h1 {
+    color: var(--color-dark-ink);
+    font-size: var(--text-3xl);
+  }
+  h1 em {
+    color: var(--color-gold);
+    font-style: italic;
+  }
+  .subhead {
+    font-size: var(--text-lg);
+    color: var(--color-dark-ink);
+    max-width: 32ch;
+  }
+  .cta-row {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 1.5rem;
+    text-decoration: none;
+    font-weight: var(--weight-bold);
+    border-radius: var(--radius);
+  }
+  .btn-primary {
+    background: var(--color-gold);
+    color: var(--color-dark-bg);
+  }
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--color-dark-ink);
+    color: var(--color-dark-ink);
+  }
+  .hero-photo {
+    aspect-ratio: 4 / 3;
+  }
+  .photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: var(--color-highlight);
+    color: var(--color-ink);
+    text-align: center;
+    padding: var(--space-md);
+  }
+  .fact-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-md);
+    border-top: 1px solid var(--color-gold-line);
+    padding: var(--space-md) 0;
+  }
+  .fact-stat {
+    color: var(--color-gold);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: var(--weight-display);
+    font-size: var(--text-xl);
+    margin-bottom: 0.25rem;
+  }
+  .fact-label {
+    font-size: var(--text-sm);
+  }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .fact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
