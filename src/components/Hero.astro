@@ -5,8 +5,11 @@
 // removed as redundant clutter; accent color toned down from a
 // bright gold to a muted antique gold.
 //
-// OPEN ITEM: hero photo is a placeholder pending an approved,
-// cleared CVS photograph (see .photo-placeholder below).
+// Hero photo: "The Vintage Cottage" (model 1 of 6 in the CVS lineup) —
+// confirmed 2026-12-10 as the approved homepage hero image.
+import { Image } from 'astro:assets';
+import vintageCottageHero from '../assets/hero/the-vintage-cottage-hero.png';
+
 const facts = [
   { stat: "2–3 Days", label: "time onsite for most builds" },
   { stat: "One Builder", label: "your one point of contact, quote to walkthrough" },
@@ -28,8 +31,14 @@ const facts = [
       </div>
     </div>
     <div class="hero-photo">
-      <!-- Approved CVS hero photograph required -->
-      <div class="photo-placeholder">Approved hero photograph required</div>
+      <Image
+        src={vintageCottageHero}
+        alt="The Vintage Cottage — a charcoal board-and-batten backyard shed with white trim, French doors, and window flower boxes, built on a stone patio"
+        width={1000}
+        height={750}
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
   </div>
   <div class="fact-strip container">
@@ -98,16 +107,12 @@ const facts = [
   }
   .hero-photo {
     aspect-ratio: 4 / 3;
+    overflow: hidden;
   }
-  .photo-placeholder {
+  .hero-photo img {
     width: 100%;
     height: 100%;
-    display: grid;
-    place-items: center;
-    background: var(--color-highlight);
-    color: var(--color-ink);
-    text-align: center;
-    padding: var(--space-md);
+    object-fit: cover;
   }
   .fact-strip {
     display: grid;
