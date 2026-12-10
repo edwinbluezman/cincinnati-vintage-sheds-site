@@ -1,14 +1,18 @@
 ---
 // src/components/Hero.astro
-// Homepage hero: full-bleed background photo with text overlaid on
-// the left (landscape side of the frame), dark scrim for legibility,
-// 4-fact strip in a solid band below — matching Urban Sheds' actual
-// full-width hero pattern rather than a boxed-off side image.
+// Homepage hero: solid dark background with the shed photo
+// constrained to the right ~60% of the frame and blended into that
+// background via a left-edge fade — NOT a full-bleed cover image.
+//
+// Why: the source photo's shed already fills most of its own frame,
+// so stretching it to cover the full section width left no real
+// negative space on the left, however object-position was tuned.
+// Shrinking the photo's footprint and fading its left edge into the
+// solid background is what actually reproduces the preferred
+// composition (open dark space for text, compact shed on the right).
 //
 // Hero photo: "The Vintage Cottage" (model 1 of 6 in the CVS lineup) —
-// confirmed 2026-12-10 as the approved homepage hero image. Crop is
-// positioned so the shed itself sits toward the right of the frame,
-// with open yard/trees on the left behind the text.
+// confirmed 2026-12-10 as the approved homepage hero image.
 import { Image } from 'astro:assets';
 import vintageCottageHero from '../assets/hero/the-vintage-cottage-hero.png';
 
@@ -25,12 +29,12 @@ const facts = [
       <Image
         src={vintageCottageHero}
         alt="The Vintage Cottage — a charcoal board-and-batten backyard shed with white trim, French doors, and window flower boxes, built on a stone patio"
-        width={1920}
+        width={1400}
         height={1000}
         loading="eager"
         fetchpriority="high"
       />
-      <div class="hero-scrim"></div>
+      <div class="hero-fade"></div>
     </div>
     <div class="container hero-copy">
       <p class="eyebrow">Builder Direct · Stick-Built Onsite</p>
@@ -61,40 +65,42 @@ const facts = [
   }
   .hero-banner {
     position: relative;
-    aspect-ratio: 16 / 9;
+    min-height: 620px;
     display: flex;
     align-items: center;
+    overflow: hidden;
   }
   .hero-media {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 62%;
     z-index: 0;
   }
   .hero-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* At a 16:9 banner (close to the photo's own 4:3-ish proportions),
-       the browser already shows the image's full width — this crops
-       a little off the top/bottom only, keeping the shed, roofline,
-       and surrounding yard/trees intact rather than zooming in tight. */
-    object-position: center center;
+    object-position: center;
   }
-  .hero-scrim {
+  /* Fades the photo's left edge into the solid --color-dark-bg
+     behind it, so the transition reads as one continuous background
+     rather than a hard-edged rectangle of photo. */
+  .hero-fade {
     position: absolute;
     inset: 0;
     background: linear-gradient(
       90deg,
-      rgba(30, 27, 24, 0.92) 0%,
-      rgba(30, 27, 24, 0.72) 32%,
-      rgba(30, 27, 24, 0.25) 58%,
-      rgba(30, 27, 24, 0) 75%
+      var(--color-dark-bg) 0%,
+      rgba(30, 27, 24, 0.75) 18%,
+      rgba(30, 27, 24, 0) 48%
     );
   }
   .hero-copy {
     position: relative;
     z-index: 1;
-    max-width: 640px;
+    max-width: 560px;
     padding: var(--space-xl) 0;
   }
   .eyebrow {
@@ -159,15 +165,27 @@ const facts = [
     font-size: var(--text-sm);
   }
   @media (max-width: 900px) {
-    .hero-banner { aspect-ratio: 4 / 5; }
-    .hero-copy { max-width: 100%; }
-    .hero-scrim {
+    .hero-banner {
+      min-height: auto;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .hero-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      order: -1;
+    }
+    .hero-fade {
       background: linear-gradient(
         180deg,
-        rgba(30, 27, 24, 0.55) 0%,
-        rgba(30, 27, 24, 0.88) 60%,
-        rgba(30, 27, 24, 0.95) 100%
+        rgba(30, 27, 24, 0) 60%,
+        var(--color-dark-bg) 100%
       );
+    }
+    .hero-copy {
+      max-width: 100%;
+      padding: var(--space-lg) 0;
     }
     .fact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
