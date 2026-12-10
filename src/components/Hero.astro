@@ -1,14 +1,16 @@
 ---
 // src/components/Hero.astro
-// Homepage hero: the shed photo used TWICE —
-//   1) a soft, blurred, full-width backdrop so the left side shows real
-//      landscape/yard color and texture (not a flat solid fill), and
-//   2) a sharp, crisp crop constrained to the right side as the focal
-//      shed image, feathered so it blends into the blurred backdrop.
+// Homepage hero: simple two-column layout — copy on the left, the shed
+// photo boxed (not full-bleed) on the right.
 //
-// This is the actual technique for a hero photo that, on its own, doesn't
-// have enough open sky/yard around the subject to fill a full-bleed frame
-// cleanly — stretch a soft copy behind, then layer the sharp subject on top.
+// Why boxed instead of full-width: the source photo is a tight product
+// shot (the shed fills nearly the whole frame already), so there isn't
+// real landscape/sky in reserve to stretch across a full-width hero
+// without looking synthetic. Boxing the photo uses it at its actual
+// crop, cleanly, with no stretching or blur tricks required. A true
+// full-bleed "landscape on the left, shed on the right" hero (like
+// Urban Sheds' reference) needs a wide environmental photo shot that
+// way on purpose — a photography task, not a CSS one.
 //
 // Hero photo: "The Vintage Cottage" (model 1 of 6 in the CVS lineup) —
 // confirmed 2026-12-10 as the approved homepage hero image.
@@ -23,31 +25,8 @@ const facts = [
 ];
 ---
 <section class="hero">
-  <div class="hero-banner">
-    <div class="hero-bg" aria-hidden="true">
-      <Image
-        src={vintageCottageHero}
-        alt=""
-        width={1600}
-        height={1000}
-        loading="eager"
-      />
-    </div>
-    <div class="hero-bg-scrim"></div>
-
-    <div class="hero-media">
-      <Image
-        src={vintageCottageHero}
-        alt="The Vintage Cottage — a charcoal board-and-batten backyard shed with white trim, French doors, and window flower boxes, built on a stone patio"
-        width={1400}
-        height={1000}
-        loading="eager"
-        fetchpriority="high"
-      />
-      <div class="hero-fade"></div>
-    </div>
-
-    <div class="container hero-copy">
+  <div class="container hero-grid">
+    <div class="hero-copy">
       <p class="eyebrow">Builder Direct · Stick-Built Onsite</p>
       <h1>Free up house and <em>garage space.</em></h1>
       <p class="subhead">
@@ -57,6 +36,16 @@ const facts = [
         <a class="btn btn-primary" href="/sheds">Explore Shed Designs →</a>
         <a class="btn btn-secondary" href="#pricing-calculator">Get Pricing →</a>
       </div>
+    </div>
+    <div class="hero-photo">
+      <Image
+        src={vintageCottageHero}
+        alt="The Vintage Cottage — a charcoal board-and-batten backyard shed with white trim, French doors, and window flower boxes, built on a stone patio"
+        width={1000}
+        height={750}
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
   </div>
   <div class="fact-strip container">
@@ -74,72 +63,22 @@ const facts = [
     background: var(--color-dark-bg);
     color: var(--color-dark-ink);
   }
-  .hero-banner {
-    position: relative;
-    min-height: 620px;
-    display: flex;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--space-xl);
     align-items: center;
+    padding: var(--space-xl) 0;
+  }
+  .hero-photo {
+    aspect-ratio: 4 / 3;
     overflow: hidden;
   }
-
-  /* Layer 1: soft blurred backdrop, full width — real landscape texture
-     instead of a flat color fill on the left. */
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-  .hero-bg img {
+  .hero-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
-    filter: blur(20px) brightness(0.5) saturate(0.9);
-    transform: scale(1.15); /* hides soft edge artifacts from the blur */
-  }
-  .hero-bg-scrim {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      90deg,
-      var(--color-dark-bg) 0%,
-      rgba(30, 27, 24, 0.55) 38%,
-      rgba(30, 27, 24, 0.1) 70%
-    );
-  }
-
-  /* Layer 2: sharp focal image, constrained to the right side. */
-  .hero-media {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 60%;
-    z-index: 2;
-  }
-  .hero-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-  .hero-fade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      var(--color-dark-bg) 0%,
-      rgba(30, 27, 24, 0.5) 14%,
-      rgba(30, 27, 24, 0) 40%
-    );
-  }
-
-  .hero-copy {
-    position: relative;
-    z-index: 3;
-    max-width: 560px;
-    padding: var(--space-xl) 0;
   }
   .eyebrow {
     color: var(--color-gold);
@@ -183,8 +122,6 @@ const facts = [
     color: var(--color-dark-ink);
   }
   .fact-strip {
-    position: relative;
-    z-index: 1;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-md);
@@ -203,30 +140,12 @@ const facts = [
     font-size: var(--text-sm);
   }
   @media (max-width: 900px) {
-    .hero-banner {
-      min-height: auto;
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .hero-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      order: -1;
-    }
-    .hero-fade {
-      background: linear-gradient(
-        180deg,
-        rgba(30, 27, 24, 0) 60%,
-        var(--color-dark-bg) 100%
-      );
-    }
-    .hero-bg-scrim {
-      background: rgba(30, 27, 24, 0.55);
-    }
-    .hero-copy {
-      max-width: 100%;
+    .hero-grid {
+      grid-template-columns: 1fr;
       padding: var(--space-lg) 0;
+    }
+    .hero-photo {
+      order: -1;
     }
     .fact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
