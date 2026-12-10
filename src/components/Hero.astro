@@ -1,21 +1,16 @@
 ---
 // src/components/Hero.astro
-// Homepage hero: simple two-column layout — copy on the left, the shed
-// photo boxed (not full-bleed) on the right.
-//
-// Why boxed instead of full-width: the source photo is a tight product
-// shot (the shed fills nearly the whole frame already), so there isn't
-// real landscape/sky in reserve to stretch across a full-width hero
-// without looking synthetic. Boxing the photo uses it at its actual
-// crop, cleanly, with no stretching or blur tricks required. A true
-// full-bleed "landscape on the left, shed on the right" hero (like
-// Urban Sheds' reference) needs a wide environmental photo shot that
-// way on purpose — a photography task, not a CSS one.
+// Homepage hero: single full-bleed photo (true 16:9 environmental shot,
+// shed positioned on the right with real yard/trees filling the left),
+// with a dark gradient scrim for text legibility — same technique as
+// the Urban Sheds reference (one photo, object-fit: cover, a gradient
+// overlay, no blur or layering tricks). This works because the photo
+// itself was composed this way, unlike the earlier tight product shot.
 //
 // Hero photo: "The Vintage Cottage" (model 1 of 6 in the CVS lineup) —
-// confirmed 2026-12-10 as the approved homepage hero image.
+// wide environmental version, confirmed 2026-12-10 as the homepage hero.
 import { Image } from 'astro:assets';
-import vintageCottageHero from '../assets/hero/the-vintage-cottage-hero.png';
+import vintageCottageHeroWide from '../assets/hero/the-vintage-cottage-hero-wide.jpg';
 
 const facts = [
   { stat: "2–3 Days", label: "time onsite for most builds" },
@@ -25,8 +20,19 @@ const facts = [
 ];
 ---
 <section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
+  <div class="hero-banner">
+    <div class="hero-media">
+      <Image
+        src={vintageCottageHeroWide}
+        alt="The Vintage Cottage — a charcoal board-and-batten backyard shed with white trim and French doors, set in a sunlit backyard lawn surrounded by mature trees at golden hour"
+        width={1672}
+        height={941}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero-scrim"></div>
+    </div>
+    <div class="container hero-copy">
       <p class="eyebrow">Builder Direct · Stick-Built Onsite</p>
       <h1>Free up house and <em>garage space.</em></h1>
       <p class="subhead">
@@ -36,16 +42,6 @@ const facts = [
         <a class="btn btn-primary" href="/sheds">Explore Shed Designs →</a>
         <a class="btn btn-secondary" href="#pricing-calculator">Get Pricing →</a>
       </div>
-    </div>
-    <div class="hero-photo">
-      <Image
-        src={vintageCottageHero}
-        alt="The Vintage Cottage — a charcoal board-and-batten backyard shed with white trim, French doors, and window flower boxes, built on a stone patio"
-        width={1000}
-        height={750}
-        loading="eager"
-        fetchpriority="high"
-      />
     </div>
   </div>
   <div class="fact-strip container">
@@ -63,22 +59,40 @@ const facts = [
     background: var(--color-dark-bg);
     color: var(--color-dark-ink);
   }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: var(--space-xl);
+  .hero-banner {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    display: flex;
     align-items: center;
-    padding: var(--space-xl) 0;
-  }
-  .hero-photo {
-    aspect-ratio: 4 / 3;
     overflow: hidden;
   }
-  .hero-photo img {
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(30, 27, 24, 0.82) 0%,
+      rgba(30, 27, 24, 0.55) 28%,
+      rgba(30, 27, 24, 0.1) 55%,
+      rgba(30, 27, 24, 0) 70%
+    );
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    padding: var(--space-xl) 0;
   }
   .eyebrow {
     color: var(--color-gold);
@@ -96,6 +110,7 @@ const facts = [
     font-style: italic;
   }
   .subhead {
+    font-style: italic;
     font-size: var(--text-lg);
     color: var(--color-dark-ink);
     max-width: 32ch;
@@ -122,6 +137,8 @@ const facts = [
     color: var(--color-dark-ink);
   }
   .fact-strip {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-md);
@@ -140,12 +157,21 @@ const facts = [
     font-size: var(--text-sm);
   }
   @media (max-width: 900px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-      padding: var(--space-lg) 0;
+    .hero-banner {
+      aspect-ratio: 4 / 5;
+      align-items: flex-end;
     }
-    .hero-photo {
-      order: -1;
+    .hero-scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(30, 27, 24, 0) 35%,
+        rgba(30, 27, 24, 0.75) 70%,
+        rgba(30, 27, 24, 0.92) 100%
+      );
+    }
+    .hero-copy {
+      max-width: 100%;
+      padding: var(--space-lg) 0;
     }
     .fact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
