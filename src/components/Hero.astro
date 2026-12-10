@@ -13,10 +13,10 @@ import { Image } from 'astro:assets';
 import vintageCottageHeroWide from '../assets/hero/the-vintage-cottage-hero-wide.jpg';
 
 const facts = [
-  { stat: "2–3 Days", label: "time onsite for most builds" },
-  { stat: "One Builder", label: "your one point of contact, quote to walkthrough" },
-  { stat: "Brand New", label: "built in your yard, never prebuilt inventory" },
-  { stat: "30 Years", label: "structural warranty, transferable once" },
+  { stat: "2–3 Days", label: "Time onsite for most builds." },
+  { stat: "One Builder", label: "Your one point of contact, quote to walkthrough." },
+  { stat: "Brand New", label: "Built in your yard, never prebuilt inventory." },
+  { stat: "30 Years", label: "Structural warranty, transferable once." },
 ];
 ---
 <section class="hero">
@@ -84,10 +84,10 @@ const facts = [
     background: linear-gradient(
       90deg,
       rgba(20, 18, 16, 0.9) 0%,
-      rgba(20, 18, 16, 0.8) 25%,
-      rgba(20, 18, 16, 0.55) 45%,
-      rgba(20, 18, 16, 0.2) 62%,
-      rgba(20, 18, 16, 0) 78%
+      rgba(20, 18, 16, 0.82) 30%,
+      rgba(20, 18, 16, 0.65) 50%,
+      rgba(20, 18, 16, 0.3) 68%,
+      rgba(20, 18, 16, 0) 85%
     );
   }
   .hero-copy {
@@ -96,9 +96,11 @@ const facts = [
     max-width: 560px;
     padding: var(--space-xl) 0;
     padding-left: clamp(1rem, 4vw, var(--space-lg));
+    margin-left: 9vw;
   }
   .eyebrow {
     color: var(--color-gold);
+    font-style: italic;
     font-size: var(--text-sm);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -159,6 +161,7 @@ const facts = [
     margin-bottom: 0.25rem;
   }
   .fact-label {
+    font-style: italic;
     font-size: var(--text-sm);
   }
   @media (max-width: 900px) {
@@ -179,6 +182,7 @@ const facts = [
       max-width: 100%;
       padding: var(--space-lg) 0;
       padding-left: var(--space-sm);
+      margin-left: 0;
     }
     .fact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
