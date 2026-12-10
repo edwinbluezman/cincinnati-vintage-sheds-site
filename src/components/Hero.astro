@@ -61,7 +61,7 @@ const facts = [
   }
   .hero-banner {
     position: relative;
-    min-height: 640px;
+    aspect-ratio: 16 / 9;
     display: flex;
     align-items: center;
   }
@@ -74,9 +74,11 @@ const facts = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* Keeps the shed (right side of the original photo) in frame
-       while leaving open yard/trees on the left for the text scrim. */
-    object-position: 75% center;
+    /* At a 16:9 banner (close to the photo's own 4:3-ish proportions),
+       the browser already shows the image's full width — this crops
+       a little off the top/bottom only, keeping the shed, roofline,
+       and surrounding yard/trees intact rather than zooming in tight. */
+    object-position: center center;
   }
   .hero-scrim {
     position: absolute;
@@ -157,7 +159,7 @@ const facts = [
     font-size: var(--text-sm);
   }
   @media (max-width: 900px) {
-    .hero-banner { min-height: 520px; }
+    .hero-banner { aspect-ratio: 4 / 5; }
     .hero-copy { max-width: 100%; }
     .hero-scrim {
       background: linear-gradient(
