@@ -3,6 +3,11 @@
 // Site-wide sticky header: logo, nav, phone/text CTA.
 // Reused on every page — never rebuilt per-page.
 // Nav labels and "Edwin" (over "Ed") confirmed 2026-12-10.
+// Logo: official CVS wordmark (CVS_LOGO_12.8.26.png), cropped from the
+// full lockup and background-keyed to transparent — confirmed 2026-12-10.
+import { Image } from 'astro:assets';
+import cvsWordmark from '../assets/brand/cvs-wordmark.png';
+
 const navItems = [
   { label: "Storage", href: "/storage" },
   { label: "Workshop", href: "/workshop" },
@@ -16,8 +21,7 @@ const navItems = [
 <header class="site-header">
   <div class="container header-row">
     <a href="/" class="logo">
-      <span class="logo-eyebrow">Cincinnati</span>
-      <span class="logo-main">Vintage Sheds</span>
+      <Image src={cvsWordmark} alt="Cincinnati Vintage Sheds" width={335} height={101} loading="eager" />
     </a>
     <nav class="main-nav" aria-label="Primary">
       <ul>
@@ -51,22 +55,14 @@ const navItems = [
   }
   .logo {
     display: flex;
-    flex-direction: column;
-    line-height: 1.1;
+    align-items: center;
     text-decoration: none;
-    color: var(--color-dark-ink);
+    flex-shrink: 0;
   }
-  .logo-eyebrow {
-    font-size: var(--text-sm);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-gold);
-  }
-  .logo-main {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: var(--weight-display);
-    font-size: var(--text-lg);
+  .logo img {
+    height: 40px;
+    width: auto;
+    display: block;
   }
   .main-nav ul {
     display: flex;
